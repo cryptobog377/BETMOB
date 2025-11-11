@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BETMOB — The Future Is Tradable</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Monoton&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Monoton&family=Inter:wght@400;600&display=swap');
 
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
-      background: radial-gradient(circle at 50% 20%, #2d006b 0%, #0a0012 100%);
+      background: radial-gradient(circle at 50% 20%, #3c0072 0%, #0a0012 100%);
       font-family: 'Inter', sans-serif;
       color: #fff;
       overflow-x: hidden;
@@ -19,24 +19,23 @@
     }
 
     .content {
+      position: relative;
       text-align: center;
       padding-top: 80px;
       z-index: 2;
-      position: relative;
     }
 
-    /* === Новый неоновый шрифт для логотипа === */
+    /* === Неоновый заголовок === */
     h1 {
       font-family: 'Monoton', cursive;
       font-size: 5rem;
       font-weight: 400;
       color: #ff2eff;
       text-shadow:
-        0 0 10px #ff00ff,
-        0 0 20px #ff00ff,
-        0 0 40px #ff00ff,
-        0 0 80px #ff00ff,
-        0 0 160px #ff00ff;
+        0 0 8px #ff00ff,
+        0 0 15px #ff00ff,
+        0 0 30px #ff00ff,
+        0 0 60px #ff00ff;
       letter-spacing: 4px;
       animation: flicker 3s infinite;
     }
@@ -45,20 +44,19 @@
       0%, 18%, 22%, 25%, 53%, 57%, 100% {
         opacity: 1;
         text-shadow:
-          0 0 5px #ff00ff,
-          0 0 15px #ff00ff,
-          0 0 30px #ff00ff,
-          0 0 60px #ff00ff;
+          0 0 6px #ff00ff,
+          0 0 20px #ff00ff,
+          0 0 40px #ff00ff;
       }
       20%, 24%, 55% {
-        opacity: 0.85;
+        opacity: 0.8;
         text-shadow: none;
       }
     }
 
     h2 {
       color: #d0bfff;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       letter-spacing: 1px;
       margin-bottom: 20px;
       text-transform: uppercase;
@@ -100,6 +98,91 @@
       margin-top: 40px;
       letter-spacing: 0.5px;
     }
+
+    /* Карточки ставок */
+    .bets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 100px auto 60px;
+      max-width: 1000px;
+    }
+
+    .bet {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,0,255,0.25);
+      border-radius: 16px;
+      width: 280px;
+      padding: 20px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255,0,255,0.2);
+      transition: 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .bet:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 35px rgba(0,255,255,0.4);
+    }
+
+    .bet blockquote {
+      font-size: 1rem;
+      color: #fff;
+      font-style: italic;
+      margin: 0 0 10px;
+      border-left: 3px solid #ff00ff;
+      padding-left: 10px;
+    }
+
+    .bet .meta {
+      font-size: 0.9rem;
+      color: #c2aaff;
+    }
+
+    /* Текстовые блоки */
+    .text-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding-bottom: 150px;
+      z-index: 5;
+    }
+
+    .text-block {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,0,255,0.2);
+      max-width: 850px;
+      padding: 30px 45px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(255,0,255,0.15);
+      color: #e5d8ff;
+      font-size: 1rem;
+      line-height: 1.8;
+      backdrop-filter: blur(3px);
+      transition: 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.5s forwards;
+    }
+
+    .text-block:nth-child(2) { animation-delay: 0.4s; }
+    .text-block:nth-child(3) { animation-delay: 0.8s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .text-block h3 {
+      font-family: 'Monoton', cursive;
+      color: #ff99ff;
+      font-size: 1.4rem;
+      margin-top: 0;
+      text-shadow: 0 0 10px rgba(255,0,255,0.4);
+      letter-spacing: 2px;
+    }
   </style>
 </head>
 <body>
@@ -110,5 +193,32 @@
     <a href="https://x.com/i/communities/1988030401877541331" target="_blank" class="btn">Join X Community</a>
     <div class="subtitle">Predict memes. Earn reality.</div>
   </div>
-</body>
-</html>
+
+  <!-- Ставки -->
+  <div class="bets">
+    <div class="bet">
+      <blockquote>“Will Doge trend again?”</blockquote>
+      <div class="meta">🔥 1,432 bets placed • Odds: 64% YES</div>
+    </div>
+    <div class="bet">
+      <blockquote>“Will Solana reach $500?”</blockquote>
+      <div class="meta">🚀 2,013 bets placed • Odds: 42% YES</div>
+    </div>
+    <div class="bet">
+      <blockquote>“Will a meme hit top 10?”</blockquote>
+      <div class="meta">💥 3,457 bets placed • Odds: 78% YES</div>
+    </div>
+  </div>
+
+  <!-- Текстовые блоки -->
+  <div class="text-section">
+    <div class="text-block">
+      <h3>Social Prediction Markets</h3>
+      <p>BETMOB transforms memes into markets. Users don’t just bet on price — they bet on culture.  
+      Every narrative, every viral moment becomes tradable. The mob decides what’s real.</p>
+    </div>
+
+    <div class="text-block">
+      <h3>Decentralized Betting Economy</h3>
+      <p>Every prediction is minted as an NFT. Create, trade, and settle markets directly on Solana.  
+      Earn fees from your ideas — if you set the trends, you own the future.</p
